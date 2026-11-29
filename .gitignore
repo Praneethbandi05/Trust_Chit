@@ -1,0 +1,17 @@
+# Dependencies & Virtual Environments
+node_modules/
+backend/venv/
+__pycache__/
+*.py[cod]
+
+# Environment & Local Data
+.env
+backend/.env
+frontend/.env
+backend/chitfund.db
+backend/uploads/
+
+# Build Outputs
+frontend/build/
+dist/
+*.zip
