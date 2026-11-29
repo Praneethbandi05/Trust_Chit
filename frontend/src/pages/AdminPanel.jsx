@@ -357,7 +357,8 @@ export default function AdminPanel() {
                           </div>
                         </div>
                         <span className={`badge ${getStatusBadgeClass(group.status)}`}>
-                          {isPaused ? 'Held' : group.status}
+                          {isPaused && <span className="status-dot-red" />}
+                          {isPaused ? 'Paused' : group.status}
                         </span>
                       </div>
 

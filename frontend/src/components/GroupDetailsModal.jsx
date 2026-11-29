@@ -87,7 +87,7 @@ export default function GroupDetailsModal({ group, onClose, onJoined }) {
     <ModalShell onClose={onClose} maxWidth={740} padding={0} zIndex={120} hideDefaultClose>
       <div
         style={{
-          background: '#141413',
+          background: '#133B5C',
           color: '#FFFFFF',
           padding: '1.45rem 1.7rem',
           borderTopLeftRadius: 16,
@@ -143,25 +143,25 @@ export default function GroupDetailsModal({ group, onClose, onJoined }) {
           }}
         >
           <div>
-            <p style={{ fontSize: '0.72rem', color: '#939089' }}>Area / Location</p>
+            <p style={{ fontSize: '0.72rem', color: '#9FB3C8' }}>Area / Location</p>
             <p style={{ fontWeight: 600, fontSize: '0.88rem', display: 'flex', alignItems: 'center', gap: 5, marginTop: 2 }}>
-              <MapPin size={13} color="#E2B764" /> {group.area || 'Not specified'}
+              <MapPin size={13} color="#48D1B5" /> {group.area || 'Not specified'}
             </p>
           </div>
           <div>
-            <p style={{ fontSize: '0.72rem', color: '#939089' }}>Group Leader</p>
+            <p style={{ fontSize: '0.72rem', color: '#9FB3C8' }}>Group Leader</p>
             <p style={{ fontWeight: 600, fontSize: '0.88rem', display: 'flex', alignItems: 'center', gap: 5, marginTop: 2 }}>
               <UserCheck size={13} color="#34D399" /> {group.leader_name || 'Leader'}
             </p>
           </div>
           <div>
-            <p style={{ fontSize: '0.72rem', color: '#939089' }}>Leader Mobile No</p>
+            <p style={{ fontSize: '0.72rem', color: '#9FB3C8' }}>Leader Mobile No</p>
             <p style={{ fontWeight: 600, fontSize: '0.88rem', display: 'flex', alignItems: 'center', gap: 5, marginTop: 2 }}>
-              <Phone size={13} color="#E2B764" /> {group.leader_mobile || 'N/A'}
+              <Phone size={13} color="#48D1B5" /> {group.leader_mobile || 'N/A'}
             </p>
           </div>
           <div>
-            <p style={{ fontSize: '0.72rem', color: '#939089' }}>Slots & Commission</p>
+            <p style={{ fontSize: '0.72rem', color: '#9FB3C8' }}>Slots & Commission</p>
             <p style={{ fontWeight: 600, fontSize: '0.88rem', marginTop: 2 }}>
               {group.member_count}/{group.duration} members · {group.commission_percent}% fee
             </p>

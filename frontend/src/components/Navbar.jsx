@@ -164,7 +164,7 @@ export default function Navbar() {
           <Link to={homePath} style={{ display: 'flex', alignItems: 'center', gap: 10, textDecoration: 'none', flexShrink: 0 }}>
             <div
               style={{
-                background: 'var(--accent)',
+                background: 'var(--navy)',
                 borderRadius: 9,
                 width: 34,
                 height: 34,
@@ -173,10 +173,10 @@ export default function Navbar() {
                 justifyContent: 'center',
               }}
             >
-              <Coins size={17} color="var(--gold)" />
+              <Coins size={17} color="#FFFFFF" />
             </div>
             <span style={{ fontWeight: 800, fontSize: '1.08rem', color: 'var(--ink)', letterSpacing: '-0.025em' }}>
-              ChitFund <span style={{ color: 'var(--gold)' }}>Digital</span>
+              Trust <span style={{ color: 'var(--accent)' }}>Chit</span>
             </span>
           </Link>
 

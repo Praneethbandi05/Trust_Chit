@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import toast from 'react-hot-toast';
-import { AlertTriangle, ArrowRight, Bell, BookOpen, Calendar, Coins, CreditCard, Crown, LifeBuoy, Lock, MapPin, Megaphone, Plus, RefreshCw, Search, Trophy, Users } from 'lucide-react';
+import { AlertTriangle, ArrowRight, Bell, BookOpen, Calendar, Coins, CreditCard, Crown, LifeBuoy, Lock, MapPin, Megaphone, PauseCircle, Plus, RefreshCw, Search, Trophy, Users } from 'lucide-react';
 import Navbar from '../components/Navbar';
 import GroupDetailsModal from '../components/GroupDetailsModal';
 import CreateGroupModal from '../components/dashboard/CreateGroupModal';
@@ -11,7 +11,49 @@ import LoadingSpinner from '../components/ui/LoadingSpinner';
 import ModalShell from '../components/ui/ModalShell';
 import { useAuth } from '../context/AuthContext';
 import { declineInvite, discoverGroups, getAnnouncements, getDocStatus, getMyPaymentReminders, myGroups, myInvitations } from '../utils/api';
-import { formatCurrency } from '../utils/formatters';
+import { formatCurrency, getStatusBadgeClass } from '../utils/formatters';
+
+const DAILY_QUOTES = [
+  'Small consistent savings build lasting financial freedom.',
+  'Trusted circles turn monthly discipline into milestone achievements.',
+  'Wealth grows quietly where patience and community meet.',
+  'Every timely contribution strengthens the promise you made to your future.',
+  'Financial peace begins with transparency, trust, and steady habits.',
+  'Discipline today creates opportunity tomorrow.',
+  'Shared goals make big dreams lighter to carry.',
+  'True prosperity is measured by consistency, not speed.',
+  'Plan with clarity, save with purpose, and grow together.',
+  'A strong financial foundation starts one reliable month at a time.',
+  'Stewardship and patience outperform impulse every single time.',
+  'When communities save together, everyone rises together.',
+  'Consistency is the quiet engine behind every resilient portfolio.',
+  'Keep your commitments sharp and your goals clear.',
+  'Today’s steady contribution is tomorrow’s safety net.',
+  'Smart habits compound faster than big promises.',
+  'Clarity in numbers builds confidence in every decision.',
+  'Patience turns ordinary savings into extraordinary readiness.',
+  'Progress favors those who stay reliable every month.',
+  'Financial dignity grows when trust is backed by accountability.',
+  'Measure wealth not only by what you earn, but what you preserve.',
+  'Strong habits outlast uncertain seasons.',
+  'Simple plans, honored faithfully, deliver remarkable results.',
+  'Collective trust transforms modest savings into meaningful capital.',
+];
+
+function getTimeGreeting() {
+  const hour = new Date().getHours();
+  if (hour >= 5 && hour < 12) return 'Good Morning';
+  if (hour >= 12 && hour < 17) return 'Good Afternoon';
+  if (hour >= 17 && hour < 21) return 'Good Evening';
+  return 'Good Night';
+}
+
+function getDailyQuote() {
+  const now = new Date();
+  const start = new Date(now.getFullYear(), 0, 0);
+  const dayOfYear = Math.floor((now - start) / 86400000);
+  return DAILY_QUOTES[dayOfYear % DAILY_QUOTES.length];
+}
 
 export default function Dashboard() {
   const { user, refreshUser } = useAuth();
@@ -194,23 +236,59 @@ export default function Dashboard() {
       )}
 
       <div className="page-shell">
-        <div className="page-header">
-          <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
-            <SecureAvatar userId={user?.id} name={user?.name} size={52} />
-            <div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
-                <h1 style={{ fontSize: '1.5rem', fontWeight: 800, color: 'var(--ink)' }}>
-                  {user?.name}
+        {/* Stylish Time-Based Welcome + Daily Quote */}
+        <div
+          style={{
+            background: 'linear-gradient(135deg, var(--navy) 0%, #194A70 58%, var(--accent) 100%)',
+            color: '#FFFFFF',
+            borderRadius: 14,
+            padding: '1.15rem 1.4rem',
+            marginBottom: '1rem',
+            display: 'flex',
+            justifyContent: 'space-between',
+            alignItems: 'center',
+            flexWrap: 'wrap',
+            gap: 14,
+            boxShadow: '0 6px 20px -10px rgba(19, 59, 92, 0.45)',
+          }}
+        >
+          <div style={{ display: 'flex', alignItems: 'center', gap: 14, minWidth: 0 }}>
+            <SecureAvatar userId={user?.id} name={user?.name} size={54} />
+            <div style={{ minWidth: 0 }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 9, flexWrap: 'wrap' }}>
+                <h1
+                  className="welcome-greeting"
+                  style={{ fontSize: 'clamp(1.32rem, 2.3vw, 1.72rem)', fontWeight: 700, color: '#FFFFFF' }}
+                >
+                  {getTimeGreeting()}, <span style={{ fontStyle: 'italic', color: '#7CE8D2' }}>{user?.name}</span>
                 </h1>
-                <span className={`badge ${isAdminVerified ? 'badge-verified' : 'badge-pending'}`}>
+                <span
+                  className="badge"
+                  style={{
+                    background: isAdminVerified ? 'rgba(72, 209, 181, 0.2)' : 'rgba(240, 180, 73, 0.22)',
+                    color: isAdminVerified ? '#A7F3D0' : '#FDE68A',
+                    border: `1px solid ${isAdminVerified ? 'rgba(110, 231, 183, 0.4)' : 'rgba(252, 211, 77, 0.4)'}`,
+                  }}
+                >
                   {isAdminVerified ? 'KYC Verified' : 'KYC Needed'}
                 </span>
               </div>
-              <p style={{ color: 'var(--muted)', fontSize: '0.84rem', marginTop: 2, display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
+              <p
+                style={{
+                  color: '#E2EDF7',
+                  fontSize: '0.86rem',
+                  fontStyle: 'italic',
+                  marginTop: 5,
+                  lineHeight: 1.45,
+                }}
+              >
+                &ldquo;{getDailyQuote()}&rdquo;
+              </p>
+              <p style={{ color: '#B4CAE0', fontSize: '0.76rem', marginTop: 4, display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
                 <span>@{user?.username}</span>
                 {user?.address && (
                   <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
-                    <MapPin size={13} color="var(--accent)" /> {user.address}
+                    <MapPin size={12} color="#7CE8D2" /> {user.address}
                   </span>
                 )}
               </p>
@@ -231,18 +309,42 @@ export default function Dashboard() {
               type="button"
               onClick={() => setShowCreate(true)}
               disabled={!isAdminVerified}
-              className={isAdminVerified ? 'btn-navy' : 'btn-secondary'}
-              style={{ width: 'auto', padding: '9px 16px', opacity: isAdminVerified ? 1 : 0.6, cursor: isAdminVerified ? 'pointer' : 'not-allowed' }}
+              className="btn-secondary"
+              style={{
+                width: 'auto',
+                padding: '9px 16px',
+                background: 'rgba(255,255,255,0.12)',
+                color: '#FFFFFF',
+                borderColor: 'rgba(255,255,255,0.28)',
+                opacity: isAdminVerified ? 1 : 0.6,
+                cursor: isAdminVerified ? 'pointer' : 'not-allowed',
+              }}
             >
               {isAdminVerified ? <Plus size={15} /> : <Lock size={14} />}
               Create Group
             </button>
 
-            <Link to="/passbook" className="btn-secondary" style={{ textDecoration: 'none', padding: '9px 15px' }}>
+            <Link
+              to="/passbook"
+              className="btn-secondary"
+              style={{
+                textDecoration: 'none',
+                padding: '9px 15px',
+                background: 'rgba(255,255,255,0.12)',
+                color: '#FFFFFF',
+                borderColor: 'rgba(255,255,255,0.28)',
+              }}
+            >
               <BookOpen size={15} /> Passbook
             </Link>
 
-            <Link to="/support" className="btn-secondary" style={{ textDecoration: 'none', padding: '9px 15px' }}>
+            <Link to="/support" className="btn-secondary" style={{
+              textDecoration: 'none',
+              padding: '9px 15px',
+              background: 'rgba(255,255,255,0.12)',
+              color: '#FFFFFF',
+              borderColor: 'rgba(255,255,255,0.28)',
+            }}>
               <LifeBuoy size={15} /> Support
             </Link>
           </div>
@@ -461,8 +563,15 @@ export default function Dashboard() {
                           <div style={{ display: 'flex', gap: 5, alignItems: 'center', flexWrap: 'wrap', justifyContent: 'flex-end', flexShrink: 0 }}>
                             <span className="badge badge-navy">ID: {group.group_code}</span>
                             {isLeader && <span className="badge badge-gold">Leader</span>}
-                            {openAuction && <span className="badge badge-gold">Auction Live</span>}
-                            {isPending ? <span className="badge badge-pending">Pending</span> : <span className="badge badge-active">{group.status}</span>}
+                            {openAuction && group.status === 'active' && <span className="badge badge-gold">Auction Live</span>}
+                            {isPending ? (
+                              <span className="badge badge-pending">Pending</span>
+                            ) : (
+                              <span className={`badge ${getStatusBadgeClass(group.status)}`}>
+                                {group.status === 'paused' && <span className="status-dot-red" />}
+                                {group.status === 'paused' ? 'Paused' : group.status}
+                              </span>
+                            )}
                           </div>
                         </div>
 
@@ -566,6 +675,15 @@ export default function Dashboard() {
                             >
                               <Crown size={14} /> Leader Panel
                             </Link>
+                          ) : group.status !== 'active' ? (
+                            <button
+                              type="button"
+                              disabled
+                              className="btn-secondary"
+                              style={{ flex: 1, width: 'auto', padding: '7px 12px', fontSize: '0.81rem', color: '#B41D35', borderColor: '#F3BFC7', background: '#FDF0F2', opacity: 0.9, cursor: 'not-allowed' }}
+                            >
+                              <PauseCircle size={14} /> {group.status === 'paused' ? 'Payments Paused' : 'Closed'}
+                            </button>
                           ) : (
                             <Link
                               to={`/payment/${group.id}`}

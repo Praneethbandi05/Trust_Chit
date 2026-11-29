@@ -15,7 +15,7 @@ const STATUS_BADGE_MAP = {
   rejected: 'badge-rejected',
   declined: 'badge-rejected',
   left: 'badge-rejected',
-  paused: 'badge-pending',
+  paused: 'badge-rejected',
   archived: 'badge-rejected',
   in_review: 'badge-open',
   resolved: 'badge-verified',

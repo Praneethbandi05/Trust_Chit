@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import toast from 'react-hot-toast';
 import { QRCodeSVG } from 'qrcode.react';
-import { AlertTriangle, ArrowLeft, CheckCircle, Clock, Copy, ShieldCheck, Upload } from 'lucide-react';
+import { AlertTriangle, ArrowLeft, CheckCircle, Clock, Copy, PauseCircle, ShieldCheck, Upload } from 'lucide-react';
 import Navbar from '../components/Navbar';
 import LoadingSpinner from '../components/ui/LoadingSpinner';
 import { useAuth } from '../context/AuthContext';
@@ -100,6 +100,35 @@ export default function PaymentPage() {
   };
 
   if (fetching) return <LoadingSpinner withNavbar />;
+
+  if (group && group.status !== 'active') {
+    const isPaused = group.status === 'paused';
+    return (
+      <div style={{ minHeight: '100vh', background: 'var(--canvas)' }}>
+        <Navbar />
+        <div style={{ maxWidth: 520, margin: '4rem auto', padding: '0 1.5rem', textAlign: 'center' }}>
+          <div className="card" style={{ borderTop: '4px solid #C81E3A' }}>
+            <div style={{ display: 'flex', justifyContent: 'center', marginBottom: 12 }}>
+              <span className="badge badge-rejected">
+                <span className="status-dot-red" />
+                {isPaused ? 'Paused' : group.status}
+              </span>
+            </div>
+            <PauseCircle size={52} color="#C81E3A" style={{ margin: '0 auto 14px' }} />
+            <h2 style={{ fontFamily: 'Plus Jakarta Sans, sans-serif', fontWeight: 700, marginBottom: 8, color: 'var(--ink)' }}>
+              {isPaused ? 'Payments Temporarily Disabled' : 'Group Closed for Payments'}
+            </h2>
+            <p style={{ color: 'var(--muted)', fontSize: '0.9rem', lineHeight: 1.55, marginBottom: 20 }}>
+              <strong>{group.name}</strong> is currently <strong>{isPaused ? 'paused by Admin' : group.status}</strong>. UPI QR details and monthly contribution submissions are disabled until the group is resumed.
+            </p>
+            <button type="button" onClick={() => navigate(`/group/${groupId}`)} className="btn-navy" style={{ width: '100%' }}>
+              <ArrowLeft size={16} /> Back to Group
+            </button>
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   if (existing && (existing.status === 'pending' || existing.status === 'verified')) {
     const isVerified = existing.status === 'verified';

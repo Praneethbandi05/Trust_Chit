@@ -68,7 +68,7 @@ export default function Login() {
 
       const res = await registerUser(fd);
       await login(res.data.access_token, res.data);
-      toast.success('Registration complete! Welcome to ChitFund Digital.');
+      toast.success('Registration complete! Welcome to Trust Chit.');
       navigate('/dashboard');
     } catch (err) {
       toast.error(err.response?.data?.detail || 'Registration failed');
@@ -105,7 +105,7 @@ export default function Login() {
         {/* Left Brand Showcase */}
         <div
           style={{
-            background: '#141413',
+            background: '#133B5C',
             color: '#FFFFFF',
             padding: '2.5rem 2.25rem',
             display: 'flex',
@@ -118,7 +118,7 @@ export default function Login() {
             <Link to="/" style={{ display: 'inline-flex', alignItems: 'center', gap: 11, textDecoration: 'none', marginBottom: 28 }}>
               <div
                 style={{
-                  background: '#D4A145',
+                  background: '#0E7C66',
                   borderRadius: 10,
                   width: 38,
                   height: 38,
@@ -127,17 +127,17 @@ export default function Login() {
                   justifyContent: 'center',
                 }}
               >
-                <Coins size={20} color="#141413" />
+                <Coins size={20} color="#FFFFFF" />
               </div>
               <span style={{ fontWeight: 800, fontSize: '1.18rem', color: '#FFFFFF' }}>
-                ChitFund <span style={{ color: '#E2B764' }}>Digital</span>
+                Trust <span style={{ color: '#48D1B5' }}>Chit</span>
               </span>
             </Link>
 
             <h1 style={{ fontSize: '1.9rem', fontWeight: 800, color: '#FFFFFF', lineHeight: 1.2, marginBottom: 14 }}>
-              Transparent Chit Pools, <span style={{ color: '#E2B764' }}>Leader Verified</span>
+              Transparent Chit Pools, <span style={{ color: '#48D1B5' }}>Leader Verified</span>
             </h1>
-            <p style={{ color: '#C8C6BF', fontSize: '0.92rem', lineHeight: 1.65, marginBottom: 26 }}>
+            <p style={{ color: '#CBD5E1', fontSize: '0.92rem', lineHeight: 1.65, marginBottom: 26 }}>
               Join verified community chit groups near you with live reverse auctions, digital passbooks, and instant UPI receipts.
             </p>
           </div>
@@ -156,14 +156,14 @@ export default function Login() {
                   gap: 12,
                   padding: '10px 14px',
                   borderRadius: 10,
-                  background: 'rgba(255, 255, 255, 0.04)',
-                  border: '1px solid rgba(212, 161, 69, 0.24)',
+                  background: 'rgba(255, 255, 255, 0.06)',
+                  border: '1px solid rgba(72, 209, 181, 0.25)',
                 }}
               >
-                <CheckCircle size={17} color="#E2B764" style={{ flexShrink: 0 }} />
+                <CheckCircle size={17} color="#48D1B5" style={{ flexShrink: 0 }} />
                 <div>
                   <p style={{ fontSize: '0.84rem', fontWeight: 700, color: '#FFFFFF' }}>{item.title}</p>
-                  <p style={{ fontSize: '0.74rem', color: '#939089' }}>{item.sub}</p>
+                  <p style={{ fontSize: '0.74rem', color: '#9FB3C8' }}>{item.sub}</p>
                 </div>
               </div>
             ))}

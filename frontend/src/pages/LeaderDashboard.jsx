@@ -342,8 +342,12 @@ export default function LeaderDashboard() {
               <h1 style={{ fontSize: '1.4rem', fontWeight: 800, color: 'var(--ink)' }}>
                 Leader Control Panel
               </h1>
-              <p style={{ color: 'var(--muted)', fontSize: '0.84rem', marginTop: 2 }}>
-                {data.group_name} · ID: {data.group_code} · {data.area} · {data.status.toUpperCase()}
+              <p style={{ color: 'var(--muted)', fontSize: '0.84rem', marginTop: 2, display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+                <span>{data.group_name} · ID: {data.group_code} · {data.area}</span>
+                <span className={`badge ${data.status === 'active' ? 'badge-active' : 'badge-rejected'}`}>
+                  {data.status === 'paused' && <span className="status-dot-red" />}
+                  {data.status === 'paused' ? 'Paused' : data.status}
+                </span>
               </p>
             </div>
           </div>

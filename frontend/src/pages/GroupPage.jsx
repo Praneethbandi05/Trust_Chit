@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import toast from 'react-hot-toast';
-import { ArrowLeft, Calculator, Calendar, CheckCircle, CreditCard, Crown, Eye, LogOut, MapPin, Megaphone, Phone, Send, Trash2, Trophy, Users } from 'lucide-react';
+import { ArrowLeft, Calculator, Calendar, CheckCircle, CreditCard, Crown, Eye, LogOut, MapPin, Megaphone, PauseCircle, Phone, Send, Trash2, Trophy, Users } from 'lucide-react';
 import Navbar from '../components/Navbar';
 import { SecureAvatar, SecureDocPreview } from '../components/SecureMedia';
 import LoadingSpinner from '../components/ui/LoadingSpinner';
@@ -132,7 +132,10 @@ export default function GroupPage() {
             <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap', marginBottom: 6 }}>
               <span className="badge badge-navy">ID: {group?.group_code}</span>
               {group?.status && group.status !== 'active' && (
-                <span className={`badge ${getStatusBadgeClass(group.status)}`}>{group.status}</span>
+                <span className={`badge ${getStatusBadgeClass(group.status)}`}>
+                  {group.status === 'paused' && <span className="status-dot-red" />}
+                  {group.status === 'paused' ? 'Paused' : group.status}
+                </span>
               )}
               {isLeader && <span className="badge badge-verified">Leader</span>}
               {myMembership?.leave_requested && <span className="badge badge-pending">Leave Requested</span>}
@@ -150,15 +153,27 @@ export default function GroupPage() {
           </div>
 
           <div style={{ display: 'flex', gap: 9, flexWrap: 'wrap', alignItems: 'center' }}>
-            <Link to={`/payment/${id}`} className="btn-primary" style={{ width: 'auto', textDecoration: 'none', padding: '9px 17px' }}>
-              <CreditCard size={15} />
-              {myContrib?.status === 'verified'
-                ? 'Paid This Month'
-                : myContrib?.status === 'pending'
-                ? 'Pending Verification'
-                : 'Pay Monthly Chit'}
-            </Link>
-            {openAuction && (
+            {group?.status !== 'active' ? (
+              <button
+                type="button"
+                disabled
+                className="btn-secondary"
+                title="Payments are disabled while this group is paused"
+                style={{ width: 'auto', padding: '9px 17px', color: '#B41D35', borderColor: '#F3BFC7', background: '#FDF0F2', opacity: 0.9, cursor: 'not-allowed' }}
+              >
+                <PauseCircle size={15} /> {group?.status === 'paused' ? 'Paused · Payments Disabled' : 'Payments Disabled'}
+              </button>
+            ) : (
+              <Link to={`/payment/${id}`} className="btn-primary" style={{ width: 'auto', textDecoration: 'none', padding: '9px 17px' }}>
+                <CreditCard size={15} />
+                {myContrib?.status === 'verified'
+                  ? 'Paid This Month'
+                  : myContrib?.status === 'pending'
+                  ? 'Pending Verification'
+                  : 'Pay Monthly Chit'}
+              </Link>
+            )}
+            {openAuction && group?.status === 'active' && (
               <Link to={`/auction/${id}`} className="btn-gold" style={{ textDecoration: 'none', padding: '9px 17px' }}>
                 <Trophy size={15} /> Live Auction & Calculator
               </Link>
@@ -185,6 +200,30 @@ export default function GroupPage() {
             )}
           </div>
         </div>
+
+        {group?.status === 'paused' && (
+          <div
+            style={{
+              background: '#FDF0F2',
+              border: '1px solid #F3BFC7',
+              borderLeft: '4px solid #C81E3A',
+              borderRadius: 10,
+              padding: '10px 14px',
+              marginBottom: 16,
+              display: 'flex',
+              alignItems: 'center',
+              gap: 10,
+              color: '#961B30',
+              fontSize: '0.84rem',
+              fontWeight: 600,
+            }}
+          >
+            <span className="status-dot-red" />
+            <span>
+              This chit group is temporarily paused by Admin. Payments, UPI QR access, and new auctions are disabled until resumed.
+            </span>
+          </div>
+        )}
 
         {/* 4-Column Financial & Membership Strip */}
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(185px, 235px))', justifyContent: 'start', gap: 12, marginBottom: 20 }}>

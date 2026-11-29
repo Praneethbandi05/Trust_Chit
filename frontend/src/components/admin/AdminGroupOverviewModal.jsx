@@ -69,7 +69,7 @@ export default function AdminGroupOverviewModal({ group, onClose, onUpdated }) {
     <ModalShell onClose={onClose} maxWidth={760} padding={0} zIndex={130} hideDefaultClose>
       <div
         style={{
-          background: '#141413',
+          background: '#133B5C',
           color: '#FFFFFF',
           padding: '1.45rem 1.7rem',
           borderTopLeftRadius: 16,
@@ -98,7 +98,10 @@ export default function AdminGroupOverviewModal({ group, onClose, onUpdated }) {
 
         <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap', marginBottom: 8 }}>
           <span className="badge badge-gold">Group ID: {group.group_code}</span>
-          <span className={`badge ${getStatusBadgeClass(group.status)}`}>{group.status}</span>
+          <span className={`badge ${getStatusBadgeClass(group.status)}`}>
+            {group.status === 'paused' && <span className="status-dot-red" />}
+            {group.status === 'paused' ? 'Paused' : group.status}
+          </span>
         </div>
         <h2 style={{ fontFamily: 'Plus Jakarta Sans, sans-serif', fontSize: '1.4rem', fontWeight: 700, color: '#FFFFFF' }}>
           {group.name}
@@ -130,7 +133,7 @@ export default function AdminGroupOverviewModal({ group, onClose, onUpdated }) {
           </div>
           <div>
             <p style={{ fontSize: '0.72rem', color: '#94A3B8' }}>Total Members</p>
-            <p style={{ fontWeight: 700, fontSize: '0.92rem', color: '#E2B764', marginTop: 2 }}>
+            <p style={{ fontWeight: 700, fontSize: '0.92rem', color: '#48D1B5', marginTop: 2 }}>
               {group.member_count} / {group.duration} members
             </p>
           </div>

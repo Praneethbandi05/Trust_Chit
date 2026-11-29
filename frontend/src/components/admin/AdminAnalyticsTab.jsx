@@ -1,7 +1,7 @@
 import React from 'react';
 import { Bar, BarChart, CartesianGrid, Cell, Pie, PieChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 
-const PIE_COLORS = ['#18222F', '#A8731E', '#116B52', '#B4233C'];
+const PIE_COLORS = ['#133B5C', '#0E7C66', '#C27803', '#C81E3A'];
 
 export default function AdminAnalyticsTab({ analytics }) {
   if (!analytics) return null;
@@ -12,10 +12,10 @@ export default function AdminAnalyticsTab({ analytics }) {
   const kpis = [
     { label: 'Total Users', value: totals.total_users || 0, accent: 'var(--ink)' },
     { label: 'Verified KYC', value: totals.verified_users || 0, accent: 'var(--verified)' },
-    { label: 'Held Users', value: totals.held_users || 0, accent: '#B4233C' },
-    { label: 'Active Groups', value: totals.active_groups || 0, accent: 'var(--gold)' },
-    { label: 'Paused / Archived', value: (totals.paused_groups || 0) + (totals.archived_groups || 0), accent: 'var(--gold)' },
-    { label: 'Open Disputes', value: totals.open_tickets || 0, accent: 'var(--ink)' },
+    { label: 'Held Users', value: totals.held_users || 0, accent: '#C81E3A' },
+    { label: 'Active Groups', value: totals.active_groups || 0, accent: 'var(--accent)' },
+    { label: 'Paused / Archived', value: (totals.paused_groups || 0) + (totals.archived_groups || 0), accent: '#C81E3A' },
+    { label: 'Open Disputes', value: totals.open_tickets || 0, accent: 'var(--gold)' },
   ];
 
   return (
@@ -46,7 +46,7 @@ export default function AdminAnalyticsTab({ analytics }) {
                   <XAxis dataKey="area" tick={{ fontSize: 12, fill: '#6B726C' }} />
                   <YAxis allowDecimals={false} tick={{ fontSize: 12, fill: '#6B726C' }} />
                   <Tooltip contentStyle={{ borderRadius: 10, border: '1px solid #E2DFD7' }} />
-                  <Bar dataKey="count" fill="#A8731E" radius={[6, 6, 0, 0]} />
+                  <Bar dataKey="count" fill="#0E7C66" radius={[6, 6, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>
             </div>
