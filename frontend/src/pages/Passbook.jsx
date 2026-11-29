@@ -236,17 +236,17 @@ export default function Passbook() {
                     {passbook.payouts.map((p) => (
                       <tr key={p.auction_id}>
                         <td style={{ fontWeight: 600 }}>
-                          <Link to={`/group/${p.group_id}`} style={{ color: '#0F172A', textDecoration: 'none' }}>
+                          <Link to={`/group/${p.group_id}`} style={{ color: 'var(--ink)', textDecoration: 'none' }}>
                             {p.group_name}
                           </Link>
                           {p.group_code && (
-                            <span style={{ display: 'block', fontSize: '0.73rem', color: '#64748B' }}>{p.group_code}</span>
+                            <span style={{ display: 'block', fontSize: '0.73rem', color: 'var(--muted)' }}>{p.group_code}</span>
                           )}
                         </td>
                         <td>Month {p.month}</td>
                         <td className="tabular">{formatCurrency(p.winning_bid)}</td>
-                        <td className="tabular" style={{ color: '#64748B' }}>{formatCurrency(p.commission_amount)}</td>
-                        <td className="tabular" style={{ fontWeight: 700, color: '#2563EB' }}>
+                        <td className="tabular" style={{ color: 'var(--muted)' }}>{formatCurrency(p.commission_amount)}</td>
+                        <td className="tabular" style={{ fontWeight: 700, color: 'var(--verified)' }}>
                           {formatCurrency(p.payout_to_winner)}
                         </td>
                         <td style={{ fontFamily: 'monospace', fontSize: '0.8rem' }}>

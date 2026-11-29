@@ -137,13 +137,13 @@ export default function GroupPage() {
               {isLeader && <span className="badge badge-verified">Leader</span>}
               {myMembership?.leave_requested && <span className="badge badge-pending">Leave Requested</span>}
             </div>
-            <h1 style={{ fontSize: '1.5rem', fontWeight: 800, color: '#0F172A' }}>{group?.name}</h1>
-            <div style={{ display: 'flex', gap: 14, flexWrap: 'wrap', marginTop: 4, fontSize: '0.82rem', color: '#64748B' }}>
+            <h1 style={{ fontSize: '1.5rem', fontWeight: 800, color: 'var(--ink)' }}>{group?.name}</h1>
+            <div style={{ display: 'flex', gap: 14, flexWrap: 'wrap', marginTop: 4, fontSize: '0.82rem', color: 'var(--muted)' }}>
               <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
-                <MapPin size={13} color="#2563EB" /> {group?.area || 'N/A'}
+                <MapPin size={13} color="var(--gold)" /> {group?.area || 'N/A'}
               </span>
               <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
-                <Phone size={13} color="#D97706" /> Leader: {group?.leader_mobile || 'N/A'}
+                <Phone size={13} color="var(--gold)" /> Leader: {group?.leader_mobile || 'N/A'}
               </span>
               <span>{group?.member_count}/{group?.duration} members · {group?.commission_percent}% fee</span>
             </div>

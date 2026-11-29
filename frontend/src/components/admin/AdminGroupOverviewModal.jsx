@@ -69,7 +69,7 @@ export default function AdminGroupOverviewModal({ group, onClose, onUpdated }) {
     <ModalShell onClose={onClose} maxWidth={760} padding={0} zIndex={130} hideDefaultClose>
       <div
         style={{
-          background: '#17211E',
+          background: '#141413',
           color: '#FFFFFF',
           padding: '1.45rem 1.7rem',
           borderTopLeftRadius: 16,
@@ -130,7 +130,7 @@ export default function AdminGroupOverviewModal({ group, onClose, onUpdated }) {
           </div>
           <div>
             <p style={{ fontSize: '0.72rem', color: '#94A3B8' }}>Total Members</p>
-            <p style={{ fontWeight: 700, fontSize: '0.92rem', color: '#4AD0A9', marginTop: 2 }}>
+            <p style={{ fontWeight: 700, fontSize: '0.92rem', color: '#E2B764', marginTop: 2 }}>
               {group.member_count} / {group.duration} members
             </p>
           </div>

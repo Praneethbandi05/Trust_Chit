@@ -254,7 +254,7 @@ export default function AuctionRoom() {
 
               <div className="card">
                 <h2 style={{ fontWeight: 700, marginBottom: 12, display: 'flex', alignItems: 'center', gap: 8 }}>
-                  <Trophy size={18} color="#D97706" /> All Bids (Lowest First)
+                  <Trophy size={18} color="var(--gold)" /> All Bids (Lowest First)
                 </h2>
                 {bids.length === 0 ? (
                   <p style={{ color: 'var(--muted)', textAlign: 'center', padding: '1.5rem 0', fontSize: '0.875rem' }}>No bids yet</p>
@@ -266,7 +266,7 @@ export default function AuctionRoom() {
                           width: 24,
                           height: 24,
                           borderRadius: '50%',
-                          background: index === 0 ? '#D97706' : 'var(--rail-bg)',
+                          background: index === 0 ? 'var(--gold)' : 'var(--rail-bg)',
                           display: 'flex',
                           alignItems: 'center',
                           justifyContent: 'center',
@@ -279,7 +279,7 @@ export default function AuctionRoom() {
                       </span>
                       <span style={{ flex: 1, fontSize: '0.88rem' }}>
                         {bid.user_id === user?.id ? <strong>You</strong> : (bid.user?.name || `Member #${bid.user_id}`)}
-                        {index === 0 && <span style={{ marginLeft: 8, color: '#D97706', fontSize: '0.74rem', fontWeight: 700 }}>Leading</span>}
+                        {index === 0 && <span style={{ marginLeft: 8, color: 'var(--gold)', fontSize: '0.74rem', fontWeight: 700 }}>Leading</span>}
                       </span>
                       <span className="tabular" style={{ fontWeight: 700, color: index === 0 ? 'var(--accent)' : 'var(--ink)' }}>
                         {formatCurrency(bid.amount)}

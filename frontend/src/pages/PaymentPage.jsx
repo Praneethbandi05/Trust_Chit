@@ -104,28 +104,28 @@ export default function PaymentPage() {
   if (existing && (existing.status === 'pending' || existing.status === 'verified')) {
     const isVerified = existing.status === 'verified';
     return (
-      <div style={{ minHeight: '100vh', background: '#F8FAFC' }}>
+      <div style={{ minHeight: '100vh', background: 'var(--canvas)' }}>
         <Navbar />
         <div style={{ maxWidth: 520, margin: '4rem auto', padding: '0 1.5rem', textAlign: 'center' }}>
           <div className="card">
             {isVerified ? (
-              <CheckCircle size={56} color="#2563EB" style={{ margin: '0 auto 16px' }} />
+              <CheckCircle size={56} color="var(--verified)" style={{ margin: '0 auto 16px' }} />
             ) : (
-              <Clock size={56} color="#D97706" style={{ margin: '0 auto 16px' }} />
+              <Clock size={56} color="var(--gold)" style={{ margin: '0 auto 16px' }} />
             )}
             <h2 style={{ fontFamily: 'Plus Jakarta Sans, sans-serif', fontWeight: 700, marginBottom: 8 }}>
               {isVerified ? 'Payment Verified' : 'Payment Submitted'}
             </h2>
-            <p style={{ color: '#64748B', marginBottom: 8 }}>
+            <p style={{ color: 'var(--muted)', marginBottom: 8 }}>
               {isVerified
                 ? `Month ${currentMonth} contribution has been verified and added to the pool.`
                 : 'Your payment proof is awaiting Group Leader verification.'}
             </p>
-            <p style={{ color: '#2563EB', fontWeight: 800, fontSize: '1.3rem', fontFamily: 'Plus Jakarta Sans, sans-serif' }}>
+            <p style={{ color: 'var(--gold)', fontWeight: 800, fontSize: '1.3rem', fontFamily: 'Plus Jakarta Sans, sans-serif' }}>
               {formatCurrency(existing.amount + (existing.late_fee || 0))}
             </p>
             {existing.late_fee > 0 && (
-              <p style={{ fontSize: '0.8rem', color: '#E11D48', fontWeight: 600, marginTop: 4 }}>
+              <p style={{ fontSize: '0.8rem', color: '#B4233C', fontWeight: 600, marginTop: 4 }}>
                 Includes Late Fee: {formatCurrency(existing.late_fee)}
               </p>
             )}

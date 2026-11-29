@@ -53,7 +53,7 @@ export function SharedDocsInspectModal({ member, onClose, onAccept, onReject }) 
               onReject(member.user_id, member.name, remarks);
               onClose();
             }}
-            style={{ background: '#E11D48', color: '#FFFFFF', border: 'none', borderRadius: 12, padding: '10px 18px', fontWeight: 600, cursor: 'pointer' }}
+            className="btn-danger"
           >
             Reject
           </button>
@@ -107,7 +107,7 @@ export function PaymentProofModal({ contrib, onClose, onApprove, onReject }) {
             onReject(contrib.id, remarks);
             onClose();
           }}
-          style={{ background: '#E11D48', color: '#FFFFFF', border: 'none', borderRadius: 12, padding: '10px 18px', fontWeight: 600, cursor: 'pointer' }}
+          className="btn-danger"
         >
           Reject
         </button>

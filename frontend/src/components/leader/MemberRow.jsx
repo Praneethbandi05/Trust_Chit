@@ -70,17 +70,17 @@ export default function MemberRow({ member, onRemove, onInspect }) {
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))', gap: 10, marginBottom: 14 }}>
             <div style={{ background: '#FFFFFF', borderRadius: 10, padding: '10px 12px', border: '1px solid #E2E8F0' }}>
               <p style={{ fontSize: '0.72rem', color: '#64748B' }}>Months Paid</p>
-              <p style={{ fontWeight: 700, color: '#2563EB' }}>{member.months_paid}</p>
+              <p style={{ fontWeight: 700, color: 'var(--gold)' }}>{member.months_paid}</p>
             </div>
-            <div style={{ background: '#FFFFFF', borderRadius: 10, padding: '10px 12px', border: '1px solid #E2E8F0' }}>
-              <p style={{ fontSize: '0.72rem', color: '#64748B' }}>Months Missed</p>
-              <p style={{ fontWeight: 700, color: member.months_missed > 0 ? '#E11D48' : '#64748B' }}>{member.months_missed}</p>
+            <div style={{ background: 'var(--surface)', borderRadius: 10, padding: '10px 12px', border: '1px solid var(--border)' }}>
+              <p style={{ fontSize: '0.72rem', color: 'var(--muted)' }}>Months Missed</p>
+              <p style={{ fontWeight: 700, color: member.months_missed > 0 ? '#B4233C' : 'var(--muted)' }}>{member.months_missed}</p>
             </div>
             {member.has_received_payout && (
               <>
-                <div style={{ background: '#FFFFFF', borderRadius: 10, padding: '10px 12px', border: '1px solid #E2E8F0' }}>
-                  <p style={{ fontSize: '0.72rem', color: '#64748B' }}>Payout Received</p>
-                  <p style={{ fontWeight: 700, color: '#2563EB' }}>{formatCurrency(member.payout_received)}</p>
+                <div style={{ background: 'var(--surface)', borderRadius: 10, padding: '10px 12px', border: '1px solid var(--border)' }}>
+                  <p style={{ fontSize: '0.72rem', color: 'var(--muted)' }}>Payout Received</p>
+                  <p style={{ fontWeight: 700, color: 'var(--verified)' }}>{formatCurrency(member.payout_received)}</p>
                 </div>
                 <div style={{ background: '#FFFFFF', borderRadius: 10, padding: '10px 12px', border: '1px solid #E2E8F0' }}>
                   <p style={{ fontSize: '0.72rem', color: '#64748B' }}>Won Month</p>
@@ -98,7 +98,7 @@ export default function MemberRow({ member, onRemove, onInspect }) {
               {member.contribution_history.map((contrib) => (
                 <div key={contrib.id} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', background: '#FFFFFF', borderRadius: 8, padding: '8px 12px', border: '1px solid #E2E8F0' }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                    {contrib.status === 'verified' ? <CheckCircle size={14} color="#2563EB" /> : <Clock size={14} color="#D97706" />}
+                    {contrib.status === 'verified' ? <CheckCircle size={14} color="var(--verified)" /> : <Clock size={14} color="var(--gold)" />}
                     <span style={{ fontSize: '0.78rem', fontWeight: 600 }}>Month {contrib.month}</span>
                     {contrib.upi_ref && <span style={{ fontSize: '0.72rem', color: '#64748B' }}>UTR: {contrib.upi_ref}</span>}
                   </div>

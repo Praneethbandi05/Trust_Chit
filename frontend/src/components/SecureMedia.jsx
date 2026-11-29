@@ -50,8 +50,8 @@ export function SecureAvatar({ userId, name, size = 36, refreshKey = 0 }) {
         width: size,
         height: size,
         borderRadius: '50%',
-        background: 'linear-gradient(135deg, #2563EB, #0F172A)',
-        border: '2px solid rgba(245, 158, 11, 0.45)',
+        background: '#18222F',
+        border: '2px solid rgba(168, 115, 30, 0.55)',
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
@@ -154,8 +154,8 @@ export function SecureDocPreview({ path, label, height = 160 }) {
           padding: 12,
         }}
       >
-        <FileText size={28} color="#2563EB" />
-        <p style={{ fontSize: '0.8rem', fontWeight: 600, color: '#0F172A' }}>{label || 'PDF Document'}</p>
+        <FileText size={28} color="var(--gold)" />
+        <p style={{ fontSize: '0.8rem', fontWeight: 600, color: 'var(--ink)' }}>{label || 'PDF Document'}</p>
         <a
           href={blobInfo.url}
           target="_blank"
@@ -166,7 +166,7 @@ export function SecureDocPreview({ path, label, height = 160 }) {
             gap: 5,
             fontSize: '0.78rem',
             fontWeight: 600,
-            color: '#2563EB',
+            color: 'var(--gold)',
             textDecoration: 'none',
           }}
         >

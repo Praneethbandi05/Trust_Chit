@@ -58,9 +58,9 @@ export default function App() {
               fontFamily: "'Plus Jakarta Sans', sans-serif",
               borderRadius: '12px',
               fontSize: '13.5px',
-              background: '#0F172A',
-              color: '#F8FAFC',
-              border: '1px solid #1E293B',
+              background: '#141413',
+              color: '#F8F7F4',
+              border: '1px solid #2A2E34',
             },
           }}
         />

@@ -173,10 +173,10 @@ export default function Navbar() {
                 justifyContent: 'center',
               }}
             >
-              <Coins size={17} color="#FFFFFF" />
+              <Coins size={17} color="var(--gold)" />
             </div>
             <span style={{ fontWeight: 800, fontSize: '1.08rem', color: 'var(--ink)', letterSpacing: '-0.025em' }}>
-              ChitFund <span style={{ color: 'var(--accent)' }}>Digital</span>
+              ChitFund <span style={{ color: 'var(--gold)' }}>Digital</span>
             </span>
           </Link>
 

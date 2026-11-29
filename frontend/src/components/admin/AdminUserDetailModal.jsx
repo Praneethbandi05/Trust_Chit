@@ -47,7 +47,7 @@ export default function AdminUserDetailModal({
     <ModalShell onClose={onClose} maxWidth={720} padding={0} zIndex={125} hideDefaultClose>
       <div
         style={{
-          background: '#17211E',
+          background: '#141413',
           color: '#FFFFFF',
           padding: '1.35rem 1.6rem',
           borderTopLeftRadius: 16,

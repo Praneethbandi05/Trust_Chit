@@ -87,11 +87,11 @@ export default function GroupDetailsModal({ group, onClose, onJoined }) {
     <ModalShell onClose={onClose} maxWidth={740} padding={0} zIndex={120} hideDefaultClose>
       <div
         style={{
-          background: 'linear-gradient(135deg, #0F172A 0%, #1E293B 60%, #1E3A8A 100%)',
+          background: '#141413',
           color: '#FFFFFF',
-          padding: '1.5rem 1.75rem',
-          borderTopLeftRadius: 18,
-          borderTopRightRadius: 18,
+          padding: '1.45rem 1.7rem',
+          borderTopLeftRadius: 16,
+          borderTopRightRadius: 16,
           position: 'relative',
         }}
       >
@@ -143,25 +143,25 @@ export default function GroupDetailsModal({ group, onClose, onJoined }) {
           }}
         >
           <div>
-            <p style={{ fontSize: '0.72rem', color: '#94A3B8' }}>Area / Location</p>
+            <p style={{ fontSize: '0.72rem', color: '#939089' }}>Area / Location</p>
             <p style={{ fontWeight: 600, fontSize: '0.88rem', display: 'flex', alignItems: 'center', gap: 5, marginTop: 2 }}>
-              <MapPin size={13} color="#60A5FA" /> {group.area || 'Not specified'}
+              <MapPin size={13} color="#E2B764" /> {group.area || 'Not specified'}
             </p>
           </div>
           <div>
-            <p style={{ fontSize: '0.72rem', color: '#94A3B8' }}>Group Leader</p>
+            <p style={{ fontSize: '0.72rem', color: '#939089' }}>Group Leader</p>
             <p style={{ fontWeight: 600, fontSize: '0.88rem', display: 'flex', alignItems: 'center', gap: 5, marginTop: 2 }}>
               <UserCheck size={13} color="#34D399" /> {group.leader_name || 'Leader'}
             </p>
           </div>
           <div>
-            <p style={{ fontSize: '0.72rem', color: '#94A3B8' }}>Leader Mobile No</p>
+            <p style={{ fontSize: '0.72rem', color: '#939089' }}>Leader Mobile No</p>
             <p style={{ fontWeight: 600, fontSize: '0.88rem', display: 'flex', alignItems: 'center', gap: 5, marginTop: 2 }}>
-              <Phone size={13} color="#60A5FA" /> {group.leader_mobile || 'N/A'}
+              <Phone size={13} color="#E2B764" /> {group.leader_mobile || 'N/A'}
             </p>
           </div>
           <div>
-            <p style={{ fontSize: '0.72rem', color: '#94A3B8' }}>Slots & Commission</p>
+            <p style={{ fontSize: '0.72rem', color: '#939089' }}>Slots & Commission</p>
             <p style={{ fontWeight: 600, fontSize: '0.88rem', marginTop: 2 }}>
               {group.member_count}/{group.duration} members · {group.commission_percent}% fee
             </p>
@@ -171,21 +171,21 @@ export default function GroupDetailsModal({ group, onClose, onJoined }) {
 
       <div style={{ padding: '1.5rem 1.75rem' }}>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: 12, marginBottom: 22 }}>
-          <div style={{ background: '#EFF6FF', border: '1px solid #BFDBFE', borderRadius: 12, padding: '12px 14px' }}>
-            <p style={{ fontSize: '0.74rem', color: '#1D4ED8' }}>Monthly Contribution</p>
-            <p style={{ fontFamily: 'Plus Jakarta Sans, sans-serif', fontWeight: 800, fontSize: '1.25rem', color: '#2563EB' }}>
+          <div style={{ background: 'var(--gold-soft)', border: '1px solid var(--gold-border)', borderRadius: 11, padding: '12px 14px' }}>
+            <p style={{ fontSize: '0.74rem', color: '#8A5B12' }}>Monthly Contribution</p>
+            <p style={{ fontFamily: 'Plus Jakarta Sans, sans-serif', fontWeight: 800, fontSize: '1.25rem', color: 'var(--gold)' }}>
               {formatCurrency(group.monthly_contribution)}
             </p>
           </div>
-          <div style={{ background: '#F8FAFC', border: '1px solid #E2E8F0', borderRadius: 12, padding: '12px 14px' }}>
-            <p style={{ fontSize: '0.74rem', color: '#475569' }}>Total Chit Value</p>
-            <p style={{ fontFamily: 'Plus Jakarta Sans, sans-serif', fontWeight: 800, fontSize: '1.25rem', color: '#0F172A' }}>
+          <div style={{ background: 'var(--surface-soft)', border: '1px solid var(--border)', borderRadius: 11, padding: '12px 14px' }}>
+            <p style={{ fontSize: '0.74rem', color: 'var(--muted)' }}>Total Chit Value</p>
+            <p style={{ fontFamily: 'Plus Jakarta Sans, sans-serif', fontWeight: 800, fontSize: '1.25rem', color: 'var(--ink)' }}>
               {formatCurrency(group.monthly_contribution * group.duration)}
             </p>
           </div>
-          <div style={{ background: '#FFFBEB', border: '1px solid #FFFFFF', borderRadius: 12, padding: '12px 14px' }}>
-            <p style={{ fontSize: '0.74rem', color: '#92400E' }}>Duration</p>
-            <p style={{ fontFamily: 'Plus Jakarta Sans, sans-serif', fontWeight: 800, fontSize: '1.25rem', color: '#B45309' }}>
+          <div style={{ background: 'var(--verified-soft)', border: '1px solid var(--verified-border)', borderRadius: 11, padding: '12px 14px' }}>
+            <p style={{ fontSize: '0.74rem', color: 'var(--verified)' }}>Duration</p>
+            <p style={{ fontFamily: 'Plus Jakarta Sans, sans-serif', fontWeight: 800, fontSize: '1.25rem', color: 'var(--verified)' }}>
               {group.duration} Months
             </p>
           </div>
@@ -193,7 +193,7 @@ export default function GroupDetailsModal({ group, onClose, onJoined }) {
 
         <div style={{ marginBottom: 22 }}>
           <h3 style={{ fontFamily: 'Plus Jakarta Sans, sans-serif', fontWeight: 700, fontSize: '1rem', marginBottom: 10, display: 'flex', alignItems: 'center', gap: 8 }}>
-            <Calendar size={17} color="#2563EB" /> Every Month Chit Pay Details
+            <Calendar size={17} color="var(--gold)" /> Every Month Chit Pay Details
           </h3>
           <MonthlyScheduleTable schedule={schedule} maxHeight={230} verboseDays />
         </div>
@@ -201,27 +201,27 @@ export default function GroupDetailsModal({ group, onClose, onJoined }) {
         {auctionSummary.length > 0 && (
           <div style={{ marginBottom: 22 }}>
             <h3 style={{ fontFamily: 'Plus Jakarta Sans, sans-serif', fontWeight: 700, fontSize: '1rem', marginBottom: 10, display: 'flex', alignItems: 'center', gap: 8 }}>
-              <Trophy size={17} color="#D97706" /> Auction Results ({auctionSummary.length})
+              <Trophy size={17} color="var(--gold)" /> Auction Results ({auctionSummary.length})
             </h3>
-            <div style={{ border: '1px solid #E2E8F0', borderRadius: 12, overflow: 'hidden' }}>
-              <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.82rem' }}>
-                <thead style={{ background: '#F8FAFC' }}>
-                  <tr style={{ textAlign: 'left', color: '#475569', borderBottom: '1px solid #E2E8F0' }}>
-                    <th style={{ padding: '9px 12px' }}>Month</th>
-                    <th style={{ padding: '9px 12px' }}>Status</th>
-                    <th style={{ padding: '9px 12px' }}>Winner</th>
-                    <th style={{ padding: '9px 12px' }}>Amount</th>
+            <div style={{ border: '1px solid var(--border)', borderRadius: 11, overflow: 'hidden' }}>
+              <table className="data-table">
+                <thead>
+                  <tr>
+                    <th>Month</th>
+                    <th>Status</th>
+                    <th>Winner</th>
+                    <th>Amount</th>
                   </tr>
                 </thead>
                 <tbody>
                   {auctionSummary.map((item) => (
-                    <tr key={item.month} style={{ borderBottom: '1px solid #F8FAFC' }}>
-                      <td style={{ padding: '9px 12px', fontWeight: 700 }}>Month {item.month}</td>
-                      <td style={{ padding: '9px 12px' }}>
+                    <tr key={item.month}>
+                      <td style={{ fontWeight: 700 }}>Month {item.month}</td>
+                      <td>
                         <span className={`badge ${getStatusBadgeClass(item.status)}`}>{item.status}</span>
                       </td>
-                      <td style={{ padding: '9px 12px', fontWeight: 600 }}>{item.winner_name || '—'}</td>
-                      <td style={{ padding: '9px 12px', fontWeight: 700, color: '#2563EB' }}>
+                      <td style={{ fontWeight: 600 }}>{item.winner_name || '—'}</td>
+                      <td style={{ fontWeight: 700, color: 'var(--gold)' }}>
                         {item.payout_to_winner != null
                           ? formatCurrency(item.payout_to_winner)
                           : item.winning_bid != null
@@ -237,20 +237,20 @@ export default function GroupDetailsModal({ group, onClose, onJoined }) {
         )}
 
         {myStatus !== 'approved' && (
-          <div style={{ background: '#F8FAFC', border: '1px solid #CBD5E1', borderRadius: 14, padding: '1rem 1.25rem' }}>
+          <div style={{ background: 'var(--surface-soft)', border: '1px solid var(--border)', borderRadius: 12, padding: '1rem 1.25rem' }}>
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 8, marginBottom: 10 }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                <ShieldCheck size={18} color="#2563EB" />
+                <ShieldCheck size={18} color="var(--gold)" />
                 <h4 style={{ fontFamily: 'Plus Jakarta Sans, sans-serif', fontWeight: 700, fontSize: '0.95rem' }}>
                   Profile Document Vault (Shared Only on Request)
                 </h4>
               </div>
-              <span style={{ fontSize: '0.74rem', color: '#64748B', display: 'inline-flex', alignItems: 'center', gap: 4 }}>
+              <span style={{ fontSize: '0.74rem', color: 'var(--muted)', display: 'inline-flex', alignItems: 'center', gap: 4 }}>
                 <Lock size={12} /> Retrieved from your profile
               </span>
             </div>
 
-            <p style={{ fontSize: '0.8rem', color: '#475569', marginBottom: 12 }}>
+            <p style={{ fontSize: '0.8rem', color: 'var(--ink-soft)', marginBottom: 12 }}>
               Your Aadhaar Card, PAN Card, and Profile Photo are stored once in your profile and retrieved automatically. Only the Group Leader of <strong>{group.name}</strong> can inspect them when you request to join.
             </p>
 
@@ -261,22 +261,22 @@ export default function GroupDetailsModal({ group, onClose, onJoined }) {
                   <div
                     key={item.key}
                     style={{
-                      background: '#FFFFFF',
-                      border: `1.5px solid ${doc ? '#BFDBFE' : '#FFFFFF'}`,
+                      background: 'var(--surface)',
+                      border: `1.5px solid ${doc ? 'var(--verified-border)' : 'var(--border)'}`,
                       borderRadius: 10,
                       padding: '10px 12px',
                     }}
                   >
                     <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 6 }}>
-                      <span style={{ fontWeight: 700, fontSize: '0.82rem', color: '#0F172A' }}>{item.label}</span>
+                      <span style={{ fontWeight: 700, fontSize: '0.82rem', color: 'var(--ink)' }}>{item.label}</span>
                       {doc ? (
-                        <CheckCircle size={15} color="#2563EB" />
+                        <CheckCircle size={15} color="var(--verified)" />
                       ) : (
-                        <span style={{ fontSize: '0.68rem', fontWeight: 700, color: '#D97706' }}>MISSING</span>
+                        <span style={{ fontSize: '0.68rem', fontWeight: 700, color: 'var(--gold)' }}>MISSING</span>
                       )}
                     </div>
                     {doc ? (
-                      <p style={{ fontSize: '0.73rem', color: '#2563EB', wordBreak: 'break-all' }}>
+                      <p style={{ fontSize: '0.73rem', color: 'var(--verified)', wordBreak: 'break-all' }}>
                         Ready: {doc.file_name}
                       </p>
                     ) : (
@@ -287,9 +287,9 @@ export default function GroupDetailsModal({ group, onClose, onJoined }) {
                           gap: 5,
                           fontSize: '0.75rem',
                           fontWeight: 600,
-                          color: '#2563EB',
+                          color: 'var(--gold)',
                           cursor: 'pointer',
-                          background: '#EFF6FF',
+                          background: 'var(--gold-soft)',
                           padding: '4px 10px',
                           borderRadius: 8,
                         }}

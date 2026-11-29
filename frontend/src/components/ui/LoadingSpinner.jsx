@@ -8,13 +8,13 @@ export default function LoadingSpinner({ withNavbar = false, fullScreen = false,
         style={{
           width: 38,
           height: 38,
-          border: '3px solid #2563EB',
+          border: '3px solid var(--gold)',
           borderTopColor: 'transparent',
           borderRadius: '50%',
           animation: 'spin 0.8s linear infinite',
         }}
       />
-      {label && <p style={{ color: '#64748B', fontSize: '0.875rem' }}>{label}</p>}
+      {label && <p style={{ color: 'var(--muted)', fontSize: '0.875rem' }}>{label}</p>}
     </div>
   );
 
@@ -28,7 +28,7 @@ export default function LoadingSpinner({ withNavbar = false, fullScreen = false,
 
   if (withNavbar) {
     return (
-      <div style={{ minHeight: '100vh', background: '#F8FAFC' }}>
+      <div style={{ minHeight: '100vh', background: 'var(--canvas)' }}>
         <Navbar />
         <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', minHeight: '60vh' }}>
           {spinner}

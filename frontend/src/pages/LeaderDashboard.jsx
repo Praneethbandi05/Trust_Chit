@@ -414,19 +414,19 @@ export default function LeaderDashboard() {
             )}
 
             {pendingMembers.length > 0 && (
-              <div className="card" style={{ marginBottom: 22, border: '1.5px solid #2563EB66', background: '#FFFBEB' }}>
-                <h3 style={{ fontFamily: 'Plus Jakarta Sans, sans-serif', fontWeight: 700, color: '#92400E', marginBottom: 12, display: 'flex', alignItems: 'center', gap: 8 }}>
-                  <ShieldCheck size={18} color="#D97706" /> Pending Join Requests ({pendingMembers.length})
+              <div className="card" style={{ marginBottom: 22, border: '1.5px solid var(--gold-border)', background: 'var(--gold-soft)' }}>
+                <h3 style={{ fontFamily: 'Plus Jakarta Sans, sans-serif', fontWeight: 700, color: '#8A5B12', marginBottom: 12, display: 'flex', alignItems: 'center', gap: 8 }}>
+                  <ShieldCheck size={18} color="var(--gold)" /> Pending Join Requests ({pendingMembers.length})
                 </h3>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
                   {pendingMembers.map((member) => (
-                    <div key={member.user_id} style={{ border: '1px solid #FFFFFF', background: '#FFFFFF', borderRadius: 12, padding: '14px 16px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 12 }}>
+                    <div key={member.user_id} style={{ border: '1px solid var(--border)', background: 'var(--surface)', borderRadius: 10, padding: '14px 16px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 12 }}>
                       <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
                         <SecureAvatar userId={member.user_id} name={member.name} size={42} />
                         <div>
                           <p style={{ fontWeight: 700 }}>{member.name}</p>
-                          <p style={{ fontSize: '0.8rem', color: '#64748B' }}>@{member.username} · {member.phone} · {member.address || 'N/A'}</p>
-                          <p style={{ fontSize: '0.74rem', color: '#2563EB', fontWeight: 600, marginTop: 2 }}>{member.shared_documents?.length || 0}/3 Documents Shared</p>
+                          <p style={{ fontSize: '0.8rem', color: 'var(--muted)' }}>@{member.username} · {member.phone} · {member.address || 'N/A'}</p>
+                          <p style={{ fontSize: '0.74rem', color: 'var(--gold)', fontWeight: 600, marginTop: 2 }}>{member.shared_documents?.length || 0}/3 Documents Shared</p>
                         </div>
                       </div>
                       <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
@@ -436,7 +436,7 @@ export default function LeaderDashboard() {
                         <button type="button" onClick={() => handleAccept(member.user_id, member.name)} className="btn-primary" style={{ width: 'auto', padding: '8px 14px', fontSize: '0.8rem' }}>
                           Verify & Add
                         </button>
-                        <button type="button" onClick={() => handleReject(member.user_id, member.name)} style={{ background: '#E11D48', color: '#FFFFFF', border: 'none', borderRadius: 10, padding: '8px 14px', fontSize: '0.8rem', fontWeight: 600, cursor: 'pointer' }}>
+                        <button type="button" onClick={() => handleReject(member.user_id, member.name)} className="btn-danger" style={{ padding: '8px 14px', fontSize: '0.8rem' }}>
                           Reject
                         </button>
                       </div>
@@ -447,8 +447,8 @@ export default function LeaderDashboard() {
             )}
 
             {invitedMembers.length > 0 && (
-              <div className="card" style={{ marginBottom: 22, border: '1px solid #CBD5E1', background: '#F8FAFC' }}>
-                <h3 style={{ fontFamily: 'Plus Jakarta Sans, sans-serif', fontWeight: 700, color: '#0F172A', marginBottom: 10 }}>
+              <div className="card" style={{ marginBottom: 22, border: '1px solid var(--border)', background: 'var(--surface-soft)' }}>
+                <h3 style={{ fontFamily: 'Plus Jakarta Sans, sans-serif', fontWeight: 700, color: 'var(--ink)', marginBottom: 10 }}>
                   Invited ({invitedMembers.length})
                 </h3>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
