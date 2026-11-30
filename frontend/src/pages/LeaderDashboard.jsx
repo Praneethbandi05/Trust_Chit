@@ -32,7 +32,7 @@ import {
   getLeaderBids,
   getLeaderDashboard,
   handleLeaveDecision,
-  openAuction,
+  openAuction as openAuctionApi,
   postGroupNotice,
   rejectContribution,
   rejectMember,
@@ -110,12 +110,12 @@ export default function LeaderDashboard() {
   const handleOpenAuction = async () => {
     setActionLoading('open');
     try {
-      const res = await openAuction(id);
+      const res = await openAuctionApi(id);
       toast.success(`Auction opened! Pool: ${formatCurrency(res.data.pool_snapshot)}`);
       fetchData();
       fetchBids();
     } catch (err) {
-      toast.error(err.response?.data?.detail || 'Failed');
+      toast.error(err.response?.data?.detail || err.message || 'Failed to open auction');
     } finally {
       setActionLoading('');
     }
@@ -299,12 +299,12 @@ export default function LeaderDashboard() {
   const approvedMembers = data.members.filter((m) => m.status === 'approved');
   const leaveRequests = approvedMembers.filter((m) => m.leave_requested);
   const pendingContribs = data.pending_contributions || [];
-  const openAuction = (data.auctions || []).find((a) => a.status === 'open');
+  const currentOpenAuction = (data.auctions || []).find((a) => a.status === 'open');
   const currentMonthAuction = (data.auctions || []).find((a) => a.month === data.current_month);
   const isBidCompleted = currentMonthAuction?.status === 'closed';
-  const canOpenAuction = !openAuction && !isBidCompleted && data.status === 'active' && (data.pool_balance || 0) > 0;
-  const tabs = ['members', 'payments', 'overview', 'auctions', ...(openAuction ? ['bids'] : []), 'notices'];
-  const activeTab = tab === 'bids' && !openAuction ? 'auctions' : tab;
+  const canOpenAuction = !currentOpenAuction && !isBidCompleted && data.status === 'active' && (data.pool_balance || 0) > 0;
+  const tabs = ['members', 'payments', 'overview', 'auctions', ...(currentOpenAuction ? ['bids'] : []), 'notices'];
+  const activeTab = tab === 'bids' && !currentOpenAuction ? 'auctions' : tab;
 
   return (
     <div style={{ minHeight: '100vh' }}>
@@ -611,6 +611,14 @@ export default function LeaderDashboard() {
                 </div>
               )}
 
+              {!currentOpenAuction && !isBidCompleted && !canOpenAuction && (
+                <div style={{ background: 'var(--gold-soft)', border: '1px solid var(--gold-border)', color: '#925802', borderRadius: 9, padding: '8px 12px', fontSize: '0.81rem', fontWeight: 600, marginBottom: 12 }}>
+                  {data.status !== 'active'
+                    ? `Group is currently ${data.status}. Resume the group before opening an auction.`
+                    : 'Pool balance is ₹0. Verify at least one member payment in the Payments tab before opening an auction.'}
+                </div>
+              )}
+
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10, marginBottom: 12 }}>
                 <button
                   type="button"
@@ -620,7 +628,7 @@ export default function LeaderDashboard() {
                 >
                   {actionLoading === 'open'
                     ? 'Opening...'
-                    : openAuction
+                    : currentOpenAuction
                     ? 'Auction Live'
                     : isBidCompleted
                     ? 'Bid Completed'
@@ -629,14 +637,14 @@ export default function LeaderDashboard() {
                 <button
                   type="button"
                   onClick={handleCloseAuction}
-                  disabled={!openAuction || actionLoading === 'close'}
+                  disabled={!currentOpenAuction || actionLoading === 'close'}
                   className="btn-danger"
                 >
                   {actionLoading === 'close' ? 'Closing...' : 'Close & Pay'}
                 </button>
               </div>
               <label style={{ display: 'inline-flex', alignItems: 'center', gap: 8, fontSize: '0.83rem', fontWeight: 600, color: 'var(--ink-soft)', marginBottom: 16, cursor: 'pointer' }}>
-                <input type="checkbox" checked={useRandomDraw} onChange={(e) => setUseRandomDraw(e.target.checked)} disabled={!openAuction} />
+                <input type="checkbox" checked={useRandomDraw} onChange={(e) => setUseRandomDraw(e.target.checked)} disabled={!currentOpenAuction} />
                 Random draw fallback if 0 bids
               </label>
 
@@ -702,7 +710,7 @@ export default function LeaderDashboard() {
           </div>
         )}
 
-        {activeTab === 'bids' && openAuction && (
+        {activeTab === 'bids' && currentOpenAuction && (
           <div className="card" style={{ maxWidth: 760 }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16 }}>
               <h3 style={{ fontFamily: 'Plus Jakarta Sans, sans-serif', fontWeight: 700 }}>Live Bids</h3>
